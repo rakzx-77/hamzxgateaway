@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+
+<div class="px-wrap px-keep-w" style="padding:0 16px">
+
+  <!-- ========== HERO ========== -->
+  <section class="px-hero">
+    <div class="px-stage" aria-hidden="true">
+      <% if (settings.logoUrl) { %>
+        <img src="<%= settings.logoUrl %>" alt="" class="px-logo" />
+      <% } else { %>
+        <i class="fa-solid fa-qrcode px-qr"></i>
+      <% } %>
+      <span class="px-badge b1"><i class="fa-solid fa-qrcode"></i> QRIS</span>
+      <span class="px-badge b2"><i class="fa-solid fa-circle-check"></i> Aman</span>
+      <span class="px-star"><b><span>AUTO</span></b></span>
+    </div>
+
+    <div class="px-copy-col">
+      <span class="px-status"><i class="dot"></i> Gerbang pembayaran aktif &amp; siap dipakai</span>
+      <h1 class="px-outline">
+        <span class="l1"><%= settings.title || 'Platform Pembayaran QRIS Payment Gateway' %></span>
+        <span class="l2">Cepat &amp; Hemat.</span>
+      </h1>
+      <p class="lead"><%= settings.description || 'Payment gateway otomatis untuk bisnis digital. Cepat, aman, dan biaya rendah.' %></p>
+
+      <div class="px-cta-row">
+        <a href="/register" class="px-btn y big">Mulai Sekarang <i class="fas fa-arrow-right"></i></a>
+        <a href="/docs" class="px-btn w big"><i class="fas fa-book-open"></i> Panduan API</a>
+      </div>
+
+      <div class="px-stats">
+        <div><b>QRIS</b><span>Semua e-wallet &amp; bank</span></div>
+        <div><b>API</b><span>Integrasi simpel</span></div>
+        <div><b>Auto</b><span>Saldo masuk otomatis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATUS SERVER (HUD) ========== -->
+  <%- include('partials/mon_chart', { pubStats: pubStats }) %>
+
+  <!-- ========== CARA MAIN ========== -->
+  <div class="text-center"><h2 class="px-sign">Langkah Mudah</h2></div>
+  <div class="px-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="px-item bg-white"><span class="px-ico bg-c-blue">1</span><div><h3>Buat Akun</h3><p>Daftar gratis dan langsung masuk ke dashboard kamu.</p></div></div>
+    <div class="px-item bg-white"><span class="px-ico bg-c-purple">2</span><div><h3>Pasang API</h3><p>Ambil kredensial di profil, lalu ikuti panduan integrasi.</p></div></div>
+    <div class="px-item bg-white"><span class="px-ico bg-c-green">3</span><div><h3>Terima &amp; Tarik</h3><p>Pembayaran QRIS masuk otomatis, saldo siap ditarik.</p></div></div>
+  </div>
+
+  <!-- ========== MENGAPA MEMILIH KAMI? ========== -->
+  <div class="text-center"><h2 class="px-sign">Kenapa <%= settings.name %>?</h2></div>
+  <div class="px-grid">
+    <div class="px-item bg-white">
+      <span class="px-ico bg-c-yellow"><i class="fa-solid fa-bolt"></i></span>
+      <div><h3>Pendaftaran Instan</h3><p>Kamu bisa langsung terima pembayaran setelah registrasi tanpa harus menunggu berhari-hari.</p></div>
+    </div>
+    <div class="px-item bg-white">
+      <span class="px-ico bg-c-cyan"><i class="fa-solid fa-plug"></i></span>
+      <div><h3>Integrasi Mudah</h3><p>Satu halaman dokumentasi yang lengkap dan sangat mudah dipahami untuk pemula.</p></div>
+    </div>
+    <div class="px-item bg-white">
+      <span class="px-ico bg-c-green"><i class="fa-solid fa-coins"></i></span>
+      <div><h3>Biaya Rendah</h3><p>Biaya yang sangat rendah untuk memaksimalkan keuntungan bisnis kamu</p></div>
+    </div>
+    <div class="px-item bg-white">
+      <span class="px-ico bg-c-red"><i class="fa-solid fa-gauge-high"></i></span>
+      <div><h3>Penarikan Instan</h3><p>Penarikan diproses cepat hanya hitungan detik tanpa menunggu lama.</p></div>
+    </div>
+  </div>
+
+  <!-- ========== F.A.Q ========== -->
+  <div class="text-center"><h2 class="px-sign">Pertanyaan Umum</h2></div>
+  <div class="mb-10">
+    <details class="px-q bg-white" open>
+      <summary>Apa itu <%= settings.name %>?</summary>
+      <div><%= settings.name %> adalah platform QRIS Payment Gateway yang memudahkan bisnis atau aplikasi menerima pembayaran dari berbagai Ewallet atau Bank secara otomatis, cepat, dan aman dalam satu QRIS.</div>
+    </details>
+    <details class="px-q bg-white">
+      <summary>Apakah ada biaya pendaftaran atau berlangganan?</summary>
+      <div>Tidak ada. Biaya hanya ada saat melakukan transaksi saja.</div>
+    </details>
+    <details class="px-q bg-white">
+      <summary>Apakah <%= settings.name %> aman?</summary>
+      <div>Payment Gateway yang kami gunakan telah terdaftar secara resmi sebagai Penyedia Jasa Pembayaran (PJP) yang diawasi oleh Bank Indonesia (BI).</div>
+    </details>
+    <details class="px-q bg-white">
+      <summary>Apakah setelah transaksi berhasil bisa langsung dicairkan?</summary>
+      <div>Bisa. Pencairan bisa langsung dicairkan dengan 2 pilihan instan atau manual.</div>
+    </details>
+    <details class="px-q bg-white">
+      <summary>Apakah ada biaya pencairan?</summary>
+      <div>Untuk pencairan manual tidak akan dikenakan biaya (gratis).</div>
+    </details>
+    <details class="px-q bg-white">
+      <summary>Berapa lama proses pencairan?</summary>
+      <div>Pencairan manual akan di proses 1x24 jam, dan untuk pencairan instan hanya memerlukan waktu 1-5 menit.</div>
+    </details>
+  </div>
+
+  <!-- ========== CALL TO ACTION AKHIR ========== -->
+  <div class="px-cta">
+    <h3>Siap Menerima Pembayaran QRIS?</h3>
+    <p>Gabung sekarang dan integrasikan pembayaran QRIS Payment otomatis kedalam aplikasi kamu.</p>
+    <a href="/register" class="px-btn y"><i class="fas fa-star"></i> Buat Akun Gratis</a>
+  </div>
+
+</div>
+
+<%- include('partials/footer2') %>

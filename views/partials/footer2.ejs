@@ -1,0 +1,36 @@
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="px-foot">
+  <div class="grid">
+    <div>
+      <div class="px-brand-f">
+        <% if (settings.logoUrl) { %><img src="<%= settings.logoUrl %>" alt="<%= settings.name %>"><% } %>
+        <b><%= settings.name %></b>
+      </div>
+      <p><%= settings.description %></p>
+    </div>
+
+    <div>
+      <h4>Jelajahi</h4>
+      <a href="/">Beranda</a>
+      <a href="/docs">API Docs</a>
+      <a href="/register">Daftar</a>
+      <a href="/login">Masuk</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+    </div>
+
+    <div>
+      <h4>Bantuan</h4>
+      <a href="mailto:piinotdevofficial@gmail.com"><i class="fas fa-envelope"></i> piinotdevofficial@gmail.com</a>
+      <a href="<%= settings.contactDeveloper || '#' %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram Support</a>
+    </div>
+  </div>
+
+  <div class="px-copy">&copy; 2026 <%= settings.name %> &middot; Hak cipta dilindungi &middot; <b>Terima QRIS, tanpa ribet.</b></div>
+</footer>
+</div>
+
+</body>
+</html>

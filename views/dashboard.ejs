@@ -1,0 +1,57 @@
+<%- include('partials/header', { title: 'Dashboard', introUser: (typeof introUser !== 'undefined' ? introUser : null) }) %>
+
+<div class="px-4 pb-6 pt-2">
+
+  <h1 class="text-lg font-semibold mb-5">Ikhtisar</h1>
+
+  <div class="px-hud">
+
+    <!-- DOMPET -->
+    <div class="px-wallet bg-white">
+      <span class="coin" aria-hidden="true"></span>
+      <div class="lab"><i class="fa-solid fa-wallet"></i> SALDO</div>
+      <h2 id="balanceReal" class="amt">Rp <%= user.balance.toLocaleString('id-ID') %></h2>
+    </div>
+
+    <!-- PINTASAN menu cepat -->
+    <div class="bg-white" style="padding:14px">
+      <div class="px-stat" style="padding:0 0 10px"><span class="l">PINTASAN</span></div>
+      <div class="px-hotbar">
+        <a href="/deposit"><span class="n">1</span><i class="fa-solid fa-money-bill-wave"></i>Trx</a>
+        <a href="/withdraw"><span class="n">2</span><i class="fa-solid fa-circle-arrow-down"></i>Tarik</a>
+        <a href="/profile"><span class="n">3</span><i class="fa-solid fa-user"></i>Profil</a>
+        <a href="/docs"><span class="n">4</span><i class="fa-solid fa-book-open"></i>Docs</a>
+      </div>
+    </div>
+
+    <!-- STATISTIK -->
+    <div class="wide px-grid stats" style="margin-bottom:0">
+      <div class="px-stat bg-white">
+        <span class="px-ico bg-c-green"><i class="fa-solid fa-arrow-trend-up"></i></span>
+        <div><div class="l">PEMASUKAN</div><div class="v">Rp <%= totalDeposit.toLocaleString('id-ID') %></div></div>
+      </div>
+      <div class="px-stat bg-white">
+        <span class="px-ico bg-c-yellow"><i class="fa-solid fa-arrow-trend-down"></i></span>
+        <div><div class="l">PENGELUARAN</div><div class="v">Rp <%= totalWithdraw.toLocaleString('id-ID') %></div></div>
+      </div>
+      <div class="px-stat bg-white">
+        <span class="px-ico bg-c-purple"><i class="fa-solid fa-receipt"></i></span>
+        <div>
+          <div class="l">TRANSAKSI</div>
+          <div class="v"><%= recentTrx.length %> Transaksi</div>
+          <a href="/deposit" class="text-[13px] font-medium text-brand-600 hover:underline">Lihat Semua <i class="fas fa-arrow-right text-[10px]"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAFIK -->
+    <div class="wide">
+      <%- include('partials/mon_chart', { pubStats: pubStats, showStats: false, monTitle: 'Grafik Transaksi', monClass: 'mb-4' }) %>
+    </div>
+  </div>
+
+</div>
+
+<%- include('partials/social_popup', { socialLinks: locals.socialLinks || [] }) %>
+
+<%- include('partials/footer') %>

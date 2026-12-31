@@ -1,0 +1,102 @@
+<%# Intro setelah login: video (bisa di-skip) -> layar "memuat" -> dashboard.
+    Partial ini di-include di header.ejs SEBELUM theme.ejs, supaya intro tampil lebih dulu
+    dan tidak menunggu Tailwind/font/CSS dashboard selesai dimuat. %>
+<style>
+  #loginIntro { position: fixed; inset: 0; z-index: 100000; background: #0b1b3a; overflow: hidden; transition: opacity .45s ease; font-family: 'Barlow Condensed','Arial Narrow','Impact',sans-serif; }
+  /* Latar: video yang sama, diperbesar + diburamkan agar warnanya menyatu dengan video utama */
+  #loginIntro .li-bg { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(28px) saturate(1.2) brightness(.85); transform: scale(1.05); pointer-events: none; }
+  #loginIntro .li-shade { position: absolute; inset: 0; background: radial-gradient(110% 90% at 50% 50%, rgba(15,27,61,0) 45%, rgba(15,27,61,.55) 100%); pointer-events: none; }
+  #loginIntro .li-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+  /* Tombol skip: gaya sama dengan tombol di halaman lain (Barlow Condensed italic, garis tebal, bayangan keras) */
+  #loginIntro .li-skip {
+    position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    background-color: #ffc933 !important; color: #0f1b3d !important;
+    border: 3px solid #0f1b3d !important; border-radius: 14px !important; box-shadow: 3px 4px 0 0 #0f1b3d !important;
+    padding: .5rem 1rem;
+    font-family: var(--head, 'Barlow Condensed', 'Arial Narrow', 'Impact', sans-serif) !important;
+    font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: 16px !important; line-height: 1.15;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  #loginIntro .li-skip:hover { background-color: #ffd95e !important; transform: translate(-1px, -1px); box-shadow: 4px 5px 0 0 #0f1b3d !important; }
+  #loginIntro .li-skip:active { transform: translate(3px, 4px); box-shadow: 0 0 0 0 #0f1b3d !important; }
+  #loginIntro .li-skip svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* Layar memuat: gaya neo-pop sama seperti halaman lain (latar titik+grid, kartu putih bergaris tebal, bayangan keras, tombol/bar kuning) */
+  #loginIntro .li-load { position: absolute; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center; padding: 24px; color: #0f1b3d;
+    background:
+      radial-gradient(circle at 2px 2px, rgba(47,91,224,.30) 2.2px, transparent 2.9px) 0 0/28px 28px,
+      linear-gradient(rgba(47,91,224,.06) 1px, transparent 1px) 0 0/56px 56px,
+      linear-gradient(90deg, rgba(47,91,224,.06) 1px, transparent 1px) 0 0/56px 56px,
+      linear-gradient(180deg,#f3f6ff 0%,#e4ebfc 55%,#d9e3fa 100%); }
+  #loginIntro.is-loading .li-load { display: flex; animation: li-fade .35s ease both; }
+  #loginIntro .li-card { width: min(320px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 22px 22px; text-align: center;
+    background: #ffffff; border: 3px solid #0f1b3d; border-radius: 18px; box-shadow: 4px 5px 0 0 #0f1b3d; }
+  #loginIntro .li-logo { display: block; width: min(210px, 62vw); height: auto; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; background: #fff; border: 3px solid #0f1b3d; box-shadow: 3px 4px 0 0 #0f1b3d; animation: li-bob 1.6s ease-in-out infinite; }
+  #loginIntro .li-txt { font-family: var(--body, 'Nunito', ui-sans-serif, system-ui, sans-serif); font-size: 14px; font-weight: 600; color: #5b6b92; }
+  #loginIntro .li-txt b { color: #0f1b3d; font-weight: 800; }
+  #loginIntro .li-bar { width: 100%; height: 16px; border-radius: 99px; background: #f3f6ff; border: 3px solid #0f1b3d; box-shadow: 2px 3px 0 0 #0f1b3d; overflow: hidden; }
+  #loginIntro .li-bar i { display: block; height: 100%; width: 100%; background: #ffc933; transform-origin: left; transform: scaleX(0); animation: li-fill 3s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes li-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes li-fill { to { transform: scaleX(1); } }
+  @keyframes li-fade { from { opacity: 0; } to { opacity: 1; } }
+</style>
+<div id="loginIntro" role="dialog" aria-label="Intro">
+  <video class="li-bg" src="/intro.mp4" muted playsinline autoplay loop preload="auto" aria-hidden="true"></video>
+  <span class="li-shade" aria-hidden="true"></span>
+  <video class="li-main" id="liVideo" src="/intro.mp4" playsinline autoplay preload="auto"></video>
+  <button type="button" class="li-skip" id="liSkip" aria-label="Lewati intro">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7V5zm9 0l8 7-8 7V5z"/></svg></button>
+  <div class="li-load" aria-live="polite">
+   <div class="li-card">
+    <img class="li-logo" src="/logo.png" alt="<%= (typeof settings !== 'undefined' && settings.name) ? settings.name : 'Logo' %>">
+    <div class="li-txt">Selamat datang, <b><%= introUser %></b></div>
+    <div class="li-bar" aria-hidden="true"><i></i></div>
+    <div class="li-txt">Memuat dashboard...</div>
+   </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var el = document.getElementById('loginIntro');
+    if (!el) return;
+    var v = document.getElementById('liVideo');
+    var root = document.documentElement;
+    var prevOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    var phase = 'video';        // video -> loading -> done
+    var MIN_LOAD = 3000;        // lama minimum layar memuat (ms) - ubah angka ini untuk lebih lama/singkat
+    var MAX_LOAD = 6000;        // batas maksimum menunggu halaman (ms)
+    var pageLoaded = document.readyState === 'complete';
+    window.addEventListener('load', function () { pageLoaded = true; });
+
+    function remove() {
+      if (phase === 'done') return; phase = 'done';
+      root.style.overflow = prevOverflow;
+      el.style.opacity = '0';
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 480);
+    }
+    function startLoading() {
+      if (phase !== 'video') return; phase = 'loading';
+      try { v.pause(); } catch (e) {}
+      el.classList.add('is-loading');
+      var bar = el.querySelector('.li-bar i'); if (bar) bar.style.animationDuration = (MIN_LOAD / 1000) + 's';
+      var t0 = Date.now();
+      (function wait() {
+        var elapsed = Date.now() - t0;
+        if ((pageLoaded && elapsed >= MIN_LOAD) || elapsed >= MAX_LOAD) remove();
+        else setTimeout(wait, 100);
+      })();
+    }
+    document.getElementById('liSkip').addEventListener('click', startLoading);
+    v.addEventListener('ended', startLoading);
+    v.addEventListener('error', startLoading);
+    // Coba putar dengan suara; kalau diblokir browser, putar tanpa suara.
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {
+      v.muted = true;
+      var q = v.play(); if (q && q.catch) q.catch(startLoading);
+    });
+    // Pengaman: video macet/tidak jalan tidak boleh menahan halaman.
+    setTimeout(startLoading, 30000);
+  })();
+</script>

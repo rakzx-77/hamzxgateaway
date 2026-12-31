@@ -1,0 +1,55 @@
+<%- include('partials/header', { title: 'Tq To' }) %>
+
+<style>
+  .tq-msg { margin: 10px 0 0; font-size: 15px; line-height: 1.65; font-weight: 600; color: #2f3c63; }
+  .tq-msg + .tq-msg { margin-top: 10px; }
+  .tq-sec { margin: 22px 0 12px; }
+  .tq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tq-grid > .tq-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tq-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px 14px; text-align: center; min-width: 0; }
+  .tq-photo { width: 100%; max-width: 130px; aspect-ratio: 1 / 1; height: auto; border-radius: 18px; object-fit: cover; background: #fff; border: 3px solid #0f1b3d; box-shadow: 3px 4px 0 0 #0f1b3d; }
+  .tq-ph { display: flex; align-items: center; justify-content: center; background: #ffc933; color: #0f1b3d; font-family: var(--head, 'Barlow Condensed', 'Arial Narrow', sans-serif); font-style: italic; font-weight: 800; font-size: 48px; text-transform: uppercase; }
+  .tq-role { font-family: var(--head, 'Barlow Condensed', 'Arial Narrow', sans-serif); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: 21px; line-height: 1.1; margin: 0; word-break: break-word; }
+  @media (min-width: 640px) {
+    .tq-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .tq-grid > .tq-card:last-child:nth-child(odd) { grid-column: auto; }
+    .tq-card { padding: 20px 16px 18px; }
+    .tq-photo { max-width: 150px; }
+  }
+</style>
+
+<div class="px-4 pb-6 pt-2">
+
+  <h1 class="text-lg font-semibold mb-5">Tq To</h1>
+
+  <div class="px-wallet bg-white">
+    <span class="coin" aria-hidden="true" style="font-size:20px"><i class="fa-solid fa-heart" style="color:#e5484d"></i></span>
+    <div class="lab"><i class="fa-solid fa-hand-holding-heart"></i> UCAPAN TERIMA KASIH</div>
+    <h2 class="amt" style="word-break:normal">Terima kasih!</h2>
+    <p class="tq-msg">Website ini bisa berjalan dan terus berkembang berkat orang-orang hebat di balik layar. Terima kasih sudah meluangkan waktu, tenaga, dan ide, mulai dari menulis kode, merancang tampilan, sampai menguji dan memberi masukan.</p>
+    <p class="tq-msg">Setiap perbaikan, sekecil apa pun, membuat layanan ini lebih cepat, lebih aman, dan lebih nyaman dipakai. Terima kasih juga untuk kamu, pengguna yang sudah mempercayai kami. Dukunganmu yang membuat kami terus semangat berkembang.</p>
+  </div>
+
+  <% if (tq.people.length) { %>
+    <div class="px-stat tq-sec" style="padding:0"><span class="l">YANG MEMBANTU MENGEMBANGKAN</span></div>
+    <div class="tq-grid">
+      <% tq.people.forEach(function(p) { %>
+        <div class="bg-white tq-card">
+          <% if (p.photoUrl) { %>
+            <img class="tq-photo" src="<%= p.photoUrl %>" alt="<%= p.title %>" loading="lazy">
+          <% } else { %>
+            <div class="tq-photo tq-ph" aria-hidden="true"><%= p.title.charAt(0) %></div>
+          <% } %>
+          <h3 class="tq-role"><%= p.title %></h3>
+          <% if (p.url) { %>
+            <a href="<%= p.url %>" target="_blank" rel="noopener noreferrer" class="bg-amber-400 px-4 py-2 inline-flex items-center gap-2">
+              Kunjungi <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px"></i>
+            </a>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

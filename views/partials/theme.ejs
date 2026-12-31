@@ -1,0 +1,47 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+  (function () {
+    function mix(h, t, r) { h = h.replace('#',''); t = t.replace('#','');
+      var o = '#'; for (var i = 0; i < 3; i++) { var a = parseInt(h.substr(i*2,2),16), b = parseInt(t.substr(i*2,2),16);
+        o += ('0' + Math.round(a + (b - a) * r).toString(16)).slice(-2); } return o; }
+    function scale(b) { return { 50: mix(b,'#ffffff',.9), 100: mix(b,'#ffffff',.8), 200: mix(b,'#ffffff',.62), 300: mix(b,'#ffffff',.42),
+      400: mix(b,'#ffffff',.2), 500: b, 600: mix(b,'#000000',.2), 700: mix(b,'#000000',.38), 800: mix(b,'#000000',.52), 900: mix(b,'#000000',.66) }; }
+    // netral = biru-navy lembut
+    var navy = { 50:'#f3f6ff', 100:'#e4eafb', 200:'#cdd7f3', 300:'#aab8e0', 400:'#7d8fbf', 500:'#5b6b92', 600:'#44527a', 700:'#2f3c63', 800:'#1c2850', 900:'#0f1b3d' };
+    window.__pxColors = {
+      slate: navy, gray: navy, zinc: navy, neutral: navy, stone: navy,
+      brand: { 50:'#eaf0ff', 100:'#d3dfff', 200:'#a9bfff', 300:'#7c9bf5', 400:'#5379ec', 500:'#2f5be0', 600:'#2447b8', 700:'#1c3791', 800:'#152a6e', 900:'#0f1d4d' },
+      accent: scale('#ffc933'),
+      blue: scale('#2f5be0'), sky: scale('#4aa3ff'), cyan: scale('#22c6e8'), teal: scale('#12a39a'),
+      green: scale('#1fc58e'), emerald: scale('#1fc58e'), lime: scale('#a4e04a'),
+      red: scale('#e5484d'), rose: scale('#e5484d'), pink: scale('#f0629f'),
+      orange: scale('#f26b2c'), amber: scale('#ffc933'), yellow: scale('#ffc933'),
+      violet: scale('#7a4fe0'), purple: scale('#7a4fe0'), indigo: scale('#4a52d6')
+    };
+  })();
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'], pixel: ['Barlow Condensed', 'Nunito', 'sans-serif'], mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'] },
+        colors: window.__pxColors
+      }
+    }
+  }
+</script>
+<style>
+  html { background: #e9eefb; }
+  body { font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif; color: #0f1b3d; }
+  .btn-brand { background: #2f5be0; color: #fff; }
+  .btn-brand:hover { background: #2447b8; }
+
+  /* Kepala halaman: kartu judul (gaya visual diatur di pixel.ejs) */
+  .pg-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; padding: 12px 14px; }
+  .pg-head .pg-ico { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+  .pg-head h1 { margin: 0; }
+  .pg-head p { margin: 2px 0 0; }
+</style>
+<%- include('pixel') %>

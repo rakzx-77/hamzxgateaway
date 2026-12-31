@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9eefb" />
+  <title><%= typeof title !== 'undefined' ? title + ' - ' + settings.name : settings.name + ' - ' + settings.title %></title>
+  <meta name="google-site-verification" content="LRIQ3uK1QGUAFZ9uldMSGe8yyVcEVaIeAGSlj-HGkQg" />
+  
+  <!-- SEO -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Nevapedia">
+  <meta name="keywords" content="nevapedia, nevaqr, qris payment, payment gateway, qris, nevapedia app, pg, api gateway, nevapedia.com, payment gateway qris, qris otomatis, payment gateway indonesia, qr gateway, qris nevapedia, qris payment gateway, app nevapedia, deposit otomatis, withdraw otomatis, api qris">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://app.nevapedia.com">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= typeof title !== 'undefined' ? title + ' - ' + settings.name : settings.name + ' - ' + settings.title %>">
+  <meta property="og:description" content="<%= settings.description || 'Payment Gateway QRIS Otomatis Indonesia' %>">
+  <meta property="og:url" content="https://app.nevapedia.com">
+  <meta property="og:site_name" content="<%= settings.name %>">
+
+  <% if (settings.logoUrl) { %>
+  <meta property="og:image" content="<%= settings.logoUrl %>">
+  <meta name="twitter:image" content="<%= settings.logoUrl %>">
+  <% } %>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= typeof title !== 'undefined' ? title + ' - ' + settings.name : settings.name + ' - ' + settings.title %>">
+  <meta name="twitter:description" content="<%= settings.description || 'Payment Gateway QRIS Otomatis Indonesia' %>">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"<%= settings.name %>",
+    "url":"https://app.nevapedia.com",
+    "logo":"<%= settings.logoUrl %>"
+  }
+  </script>  
+
+  <% if (settings.description) { %>
+  <meta name="description" content="<%= settings.description %>">
+  <% } %>
+
+  <% if (settings.logoUrl) { %>
+  <link rel="icon" type="image/jpeg" href="<%= settings.logoUrl %>">
+  <% } %>
+
+  <% if (typeof introUser !== 'undefined' && introUser) { %><%- include('login_intro', { introUser: introUser }) %><% } %>
+  <%- include('theme') %>
+</head>
+<%
+const isAdmin = (typeof user !== 'undefined' && user && user.role === 'admin');
+const isLoggedIn = (typeof user !== 'undefined' && !!user);
+const activePath = (typeof currentPath !== 'undefined') ? currentPath : '';
+const navItems = isAdmin ? [
+  { href: '/admin/dashboard', icon: 'fa-house', label: 'Dashboard', short: 'Home' },
+  { href: '/admin/users', icon: 'fa-users', label: 'Kelola User', short: 'User' },
+  { href: '/admin/transactions', icon: 'fa-money-bill-transfer', label: 'Transaksi User', short: 'Trx' },
+  { href: '/admin/account', icon: 'fa-user', label: 'Profil', short: 'Profil' },
+  { href: '/tq-to', icon: 'fa-heart', label: 'Tq To', short: 'Tq To' },
+  { href: '/admin/settings', icon: 'fa-gear', label: 'Setting Bot', short: 'Set' }
+] : [
+  { href: '/dashboard', icon: 'fa-house', label: 'Ikhtisar', short: 'Home' },
+  { href: '/deposit', icon: 'fa-money-bill-wave', label: 'Transaksi', short: 'Trx' },
+  { href: '/withdraw', icon: 'fa-circle-arrow-down', label: 'Penarikan', short: 'Tarik' },
+  { href: '/profile', icon: 'fa-user', label: 'Profil', short: 'Profil' },
+  { href: '/tq-to', icon: 'fa-heart', label: 'Tq To', short: 'Tq To' }
+];
+const tabItems = isAdmin ? navItems.slice(0, 4) : navItems;
+const moreItems = isAdmin ? navItems.slice(4) : [];
+%>
+<body class="px-body <%= isLoggedIn ? 'has-side' : '' %>">
+
+<% if (isLoggedIn) { %>
+<input type="checkbox" id="px-more" class="px-check">
+<label for="px-more" class="px-veil" aria-hidden="true"></label>
+
+<!-- SIDEBAR MENU (desktop) -->
+<aside class="px-side" aria-label="Menu utama">
+  <a href="/" class="px-brand">
+    <% if (settings.logoUrl) { %><img src="<%= settings.logoUrl %>" alt="Logo"><% } %>
+    <b><%= settings.name %></b>
+  </a>
+  <h5>Menu</h5>
+  <% navItems.forEach(function(item, i) { %>
+    <a href="<%= item.href %>" class="<%= activePath === item.href ? 'on' : '' %>">
+      <i class="fa-solid <%= item.icon %>"></i> <%= item.label %> <span class="k"><%= i + 1 %></span>
+    </a>
+  <% }) %>
+  <% if (!isAdmin) { %>
+    <div class="sep"></div>
+    <h5>Lainnya</h5>
+    <a href="/docs" class="<%= activePath === '/docs' ? 'on' : '' %>"><i class="fa-solid fa-book-open"></i> Panduan API</a>
+    <% if (settings.channelInformation) { %>
+    <a href="<%= settings.channelInformation %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Channel Informasi</a>
+    <% } %>
+  <% } %>
+  <a href="/logout" class="out"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</aside>
+
+<!-- TAB BAWAH (HP) -->
+<nav class="px-tabs" aria-label="Navigasi bawah">
+  <% tabItems.forEach(function(item) { %>
+    <a href="<%= item.href %>" class="<%= activePath === item.href ? 'on' : '' %>"><i class="fa-solid <%= item.icon %>"></i><span><%= item.short %></span></a>
+  <% }) %>
+  <label for="px-more" class="more"><i class="fa-solid fa-ellipsis"></i><span>Lainnya</span></label>
+</nav>
+
+<div class="px-sheet" role="dialog" aria-label="Menu tambahan">
+  <h4>Pilih menu</h4>
+  <% moreItems.forEach(function(item) { %>
+    <a href="<%= item.href %>"><i class="fa-solid <%= item.icon %>"></i> <%= item.label %></a>
+  <% }) %>
+  <% if (!isAdmin) { %>
+    <a href="/docs"><i class="fa-solid fa-book-open"></i> Panduan API</a>
+    <% if (settings.channelInformation) { %>
+    <a href="<%= settings.channelInformation %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Channel Informasi</a>
+    <% } %>
+  <% } %>
+  <a href="/logout" class="out"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
+<% } else { %>
+<input type="checkbox" id="px-nav" class="px-check">
+<label for="px-nav" class="px-navveil" aria-hidden="true"></label>
+<% } %>
+
+<!-- HEADER MELAYANG -->
+<header class="px-top">
+  <a href="/" class="px-brand">
+    <% if (settings.logoUrl) { %><img src="<%= settings.logoUrl %>" alt="Logo"><% } %>
+    <b><%= settings.name %></b>
+  </a>
+  <div class="px-spacer"></div>
+  <% if (isLoggedIn) { %>
+    <% if (!isAdmin) { %>
+    <a href="/withdraw" class="px-chip px-notif-btn" id="notif-bell" title="Notifikasi" style="position:relative;margin-right:4px;">
+      <i class="fa-solid fa-bell"></i>
+      <span id="notif-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px;font-weight:700;"></span>
+    </a>
+    <% } %>
+    <a href="<%= isAdmin ? '/admin/account' : '/profile' %>" class="px-chip">
+      <em><%= isAdmin ? 'ADMIN' : 'USER' %></em><span><%= user.username %></span>
+    </a>
+  <% } else { %>
+    <div class="px-auth">
+      <a href="/docs" class="px-btn w px-desk">Docs</a>
+      <a href="/login" class="px-btn w px-hide-xs">Masuk</a>
+      <a href="/register" class="px-btn y">Daftar</a>
+      <label for="px-nav" class="px-burger" aria-label="Buka menu"><i></i><i></i><i></i></label>
+    </div>
+  <% } %>
+</header>
+<% if (!isLoggedIn) { %>
+<div class="px-drop" role="dialog" aria-label="Menu">
+  <a href="/"><i class="fa-solid fa-house"></i> Beranda</a>
+  <a href="/docs"><i class="fa-solid fa-book-open"></i> Panduan API</a>
+  <a href="/login"><i class="fa-solid fa-right-to-bracket"></i> Masuk</a>
+  <a href="/register" class="y"><i class="fa-solid fa-user-plus"></i> Daftar Gratis</a>
+  <a href="/terms-of-service"><i class="fa-solid fa-file-contract"></i> Syarat Layanan</a>
+  <a href="/privacy-policy"><i class="fa-solid fa-shield-halved"></i> Kebijakan Privasi</a>
+</div>
+<% } %>
+
+<% if (isLoggedIn && !isAdmin) { %>
+<script>
+(function() {
+  function checkNotif() {
+    fetch('/api/user/notifications')
+      .then(r => r.json())
+      .then(data => {
+        const badge = document.getElementById('notif-badge');
+        if (!badge) return;
+        if (data.unread > 0) {
+          badge.textContent = data.unread > 9 ? '9+' : data.unread;
+          badge.style.display = 'inline-block';
+        } else {
+          badge.style.display = 'none';
+        }
+      }).catch(() => {});
+  }
+  checkNotif();
+  setInterval(checkNotif, 30000);
+})();
+</script>
+<% } %>
+
+<div class="px-shell">
+<main class="px-main px-page">
